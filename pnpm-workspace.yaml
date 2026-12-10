@@ -1,6 +1,15 @@
 allowBuilds:
-  "@sentry/cli": false
   esbuild: true
   lightningcss: true
 # pnpm measures release age in minutes: 7 * 24 * 60.
 minimumReleaseAge: 10080
+
+overrides:
+  # drizzle-kit depends on @esbuild-kit/esm-loader > @esbuild-kit/core-utils, which pins vulnerable esbuild ~0.18.20.
+  # GHSA-67mh-4wv8-2f99 requires >=0.25.0; 0.25.12 matches drizzle-kit's direct esbuild ^0.25.4 resolution.
+  # Remove when drizzle-kit drops @esbuild-kit/esm-loader or resolves esbuild >=0.25.0 without this override.
+  '@esbuild-kit/core-utils>esbuild@<=0.24.2': 0.25.12
+  # @tailwindcss/typography@0.5.20 pins exact postcss-selector-parser 6.0.10.
+  # GHSA-rj75-hqrm-r3gf requires >=6.1.5; 6.1.6 stays on the compatible 6.x line.
+  # Remove when @tailwindcss/typography updates its postcss-selector-parser range to >=6.1.5.
+  '@tailwindcss/typography>postcss-selector-parser@<6.1.5': 6.1.6
