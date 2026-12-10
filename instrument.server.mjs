@@ -7,11 +7,8 @@ if (!sentryDsn) {
 } else {
   Sentry.init({
     dsn: sentryDsn,
-    // Adds request headers and IP for users, for more info visit:
-    // https://docs.sentry.io/platforms/javascript/guides/tanstackstart-react/configuration/options/#sendDefaultPii
-    sendDefaultPii: true,
+    // Sentry v11 collects request headers and user info by default via dataCollection:
+    // https://docs.sentry.io/platforms/javascript/guides/tanstackstart-react/configuration/options/#dataCollection
     tracesSampleRate: 1.0,
-    replaysSessionSampleRate: 1.0,
-    replaysOnErrorSampleRate: 1.0,
   })
 }
