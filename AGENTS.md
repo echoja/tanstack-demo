@@ -39,7 +39,7 @@ Clerk and Prisma are **not** present. Every other requested integration (TanStac
 
 ## Environment variables
 
-See `.env.example`. Loaded via `dotenv-cli` in the `dev` script; provided via `env_file: .env.local` in `docker-compose.yml`.
+See `.env.example`. Loaded via `dotenv` in the `dev` script; provided via `env_file: .env.local` in `docker-compose.yml`.
 
 - `DATABASE_URL` — Postgres connection string. Local dev example: `postgres://tanstack_demo:tanstack_demo@localhost:5432/tanstack_demo`. Kubernetes uses the in-cluster Postgres service.
 - `BETTER_AUTH_URL` — public origin of the app (`https://tanstack-demo.echoja.com` in prod, `http://localhost:37291` in dev).
